@@ -35,7 +35,7 @@ import { aipcOutcomes } from '@/lib/personas/data/framing'
 import { aipcLike, aipcPhases } from '@/lib/personas/data/real-terms'
 import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { LightButton, LightHero } from './billboard'
-import { RouteProvider, RoutingChips, useRoute } from './route-context'
+import { RouteProvider, useRoute } from './route-context'
 import { PersonaShell } from './shell'
 
 const NAV: [string, string][] = [
@@ -71,7 +71,7 @@ function Body() {
       applyHref="#start"
       reviewer={{
         forWho: `${PERSONAS.sarah.name} (lead) and ${PERSONAS.dan.name} (second), on one page. ${PERSONAS.sarah.oneLine}`,
-        testing: 'Whether a short, plainly written course page with a course specialist as the main action leads to more conversations than an apply-first page. The routing chips under the hero switch the sub-line, the specialist intro and every confirmation; "Working and thinking about a change" also opens the jobs panel.',
+        testing: 'Whether a short, plainly written course page with a course specialist as the main action leads to more conversations than an apply-first page. The routing question inside each form switches the specialist intro and confirmation; choosing "Working and thinking about a change" also opens the jobs panel.',
         note: 'Copy written in a plain Australian register: no sales phrasing, outcomes stated as capabilities. Teaching staff, graduate stories, reviews, job counts and the university comparison are placeholders. Figures use the 2027 structure.',
       }}
       mainAction={{ label: 'Talk to a course specialist', href: '#talk' }}
@@ -89,7 +89,7 @@ function Body() {
           courseName="Master of Counselling"
           sub={
             <>
-              {ctx?.current?.heroSub ?? DEFAULT_SUB} Next intake starts <span className="font-medium text-foreground">{AIPC_COURSE.intakes[0]}</span>.
+              {DEFAULT_SUB} Next intake starts <span className="font-medium text-foreground">{AIPC_COURSE.intakes[0]}</span>.
             </>
           }
           image="/images/aipc/hero-home-study.png"
@@ -114,7 +114,6 @@ function Body() {
             </>
           }
         />
-        <RoutingChips />
         <InPageNav items={NAV} />
 
         <CourseOutcomes headline="What will I be able to do?" image="/images/aipc/placement.png" imageAlt="A counselling student in a supervised placement session" outcomes={aipcOutcomes} />

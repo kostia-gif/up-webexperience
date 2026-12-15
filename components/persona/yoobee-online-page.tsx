@@ -18,7 +18,7 @@ import { CM_LOAD, cmLike, cmPhases } from '@/lib/personas/data/real-terms'
 import { CM, cmAdvisorRoutes, cmChat, cmEarnings, cmFundingQuestions, cmWorks, resolveCmFunding } from '@/lib/personas/data/yoobee'
 import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { Billboard, HeroButton } from './billboard'
-import { RouteProvider, RoutingChips, useRoute } from './route-context'
+import { RouteProvider } from './route-context'
 import { PersonaShell } from './shell'
 import { CM_FEE_FACTS } from './yoobee-creative-media-page'
 
@@ -50,7 +50,6 @@ export function YoobeeOnlinePage() {
 }
 
 function Body() {
-  const ctx = useRoute()
   return (
     <PersonaShell
       brand="yoobee"
@@ -73,7 +72,7 @@ function Body() {
               Make a living <span className="text-coral">off creative media.</span>
             </>
           }
-          sub={ctx?.current?.heroSub ?? 'Animation, film and design in one online certificate, taught live from anywhere in New Zealand. Full-time over 19 weeks, or part-time over 38 if you are keeping a job. Next class starts 8 February 2027.'}
+          sub="Animation, film and design in one online certificate, taught live from anywhere in New Zealand. Full-time over 19 weeks, or part-time over 38 if you are keeping a job. Next class starts 8 February 2027."
           image="/images/yoobee/hero-home-studio.png"
           facts={[
             { label: 'Length', value: `${CM.weeks} weeks, or 38 part-time` },
@@ -91,8 +90,6 @@ function Body() {
           }
           footnote="Enrolment takes about three minutes. Full refund if you withdraw within the first two weeks. Entry is open from 16 with NCEA Level 2."
         />
-
-        <RoutingChips />
 
         <StartSection
           intakes={[

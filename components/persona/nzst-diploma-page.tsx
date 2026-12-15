@@ -33,7 +33,7 @@ import {
 } from '@/lib/personas/data/nzst-diploma'
 import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { Billboard, HeroButton } from './billboard'
-import { RouteProvider, RoutingChips, useRoute } from './route-context'
+import { RouteProvider } from './route-context'
 import { PersonaShell } from './shell'
 
 const NAV: [string, string][] = [
@@ -57,7 +57,6 @@ export function NzstDiplomaPage() {
 }
 
 function Body() {
-  const ctx = useRoute()
   return (
     <PersonaShell
       brand="nzst"
@@ -80,7 +79,7 @@ function Body() {
               Turn a love of travel <span className="text-coral">into a career.</span>
             </>
           }
-          sub={ctx?.current?.heroSub ?? 'A Level 5 diploma in how tourism businesses run: operations, marketing, sustainability and customer service, with study tours, job fairs and a Walt Disney World case study. Next intake starts 8 February 2027.'}
+          sub="A Level 5 diploma in how tourism businesses run: operations, marketing, sustainability and customer service, with study tours, job fairs and a Walt Disney World case study. Next intake starts 8 February 2027."
           image="/images/nzst/grad-queenstown.png"
           facts={[
             { label: 'Length', value: `${DIP.weeks} weeks` },
@@ -103,8 +102,6 @@ function Body() {
           }
           footnote="Graduates work as front desk agents, tour guides, travel agents, concierges, airline sales staff and shore excursion staff, in New Zealand and overseas."
         />
-
-        <RoutingChips />
 
         <StartSection
           intakes={[

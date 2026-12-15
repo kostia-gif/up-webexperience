@@ -19,7 +19,7 @@ import { cmLike, cmPhases } from '@/lib/personas/data/real-terms'
 import { CM, cmAdvisor, cmAdvisorRoutes, cmChat, cmEarnings, cmFundingQuestions, cmWorks, resolveCmFunding } from '@/lib/personas/data/yoobee'
 import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { Billboard, HeroButton } from './billboard'
-import { RouteProvider, RoutingChips, useRoute } from './route-context'
+import { RouteProvider } from './route-context'
 import { PersonaShell } from './shell'
 
 const NAV: [string, string][] = [
@@ -51,7 +51,6 @@ export function YoobeeCreativeMediaPage() {
 }
 
 function Body() {
-  const ctx = useRoute()
   return (
     <PersonaShell
       brand="yoobee"
@@ -74,7 +73,7 @@ function Body() {
               Turn your passion <span className="text-coral">into a new path.</span>
             </>
           }
-          sub={ctx?.current?.heroSub ?? 'Animation, film and design in one certificate. Full-time over 19 weeks, or part-time over 38 if you are keeping a job. Next class starts 8 February 2027.'}
+          sub="Animation, film and design in one certificate. Full-time over 19 weeks, or part-time over 38 if you are keeping a job. Next class starts 8 February 2027."
           image="/images/yoobee/hero-home-studio.png"
           facts={[
             { label: 'Length', value: `${CM.weeks} weeks, or 38 part-time` },
@@ -97,8 +96,6 @@ function Body() {
           }
           footnote="84% of last year's graduates were in creative work or further study within six months (placeholder). Entry is open from 16 with NCEA Level 2."
         />
-
-        <RoutingChips />
 
         <StartSection
           intakes={[
