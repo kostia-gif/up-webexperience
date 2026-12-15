@@ -1,7 +1,7 @@
 'use client'
 
 import { CalendarCheck, Download, MailCheck } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useRoute } from '@/components/persona/route-context'
 import { localSlotDays } from '@/lib/personas/slots'
 import { cn } from '@/lib/utils'
@@ -32,6 +32,8 @@ export function EnquiryForm({
   emailOnly,
   id,
   slots,
+  afterDone,
+  bare,
 }: {
   title: string
   intro: string
@@ -41,6 +43,10 @@ export function EnquiryForm({
   id?: string
   /** Offer "Pick a time" alongside the contact request. */
   slots?: { what: string; withWho: string }
+  /** Shown under the confirmation, e.g. a close action when inside an overlay. */
+  afterDone?: ReactNode
+  /** Drop the card border and padding when rendered inside an overlay. */
+  bare?: boolean
 }) {
   const ctx = useRoute()
   const [localRoute, setLocalRoute] = useState(routes[0].id)
@@ -53,10 +59,10 @@ export function EnquiryForm({
   const [mode, setMode] = useState<'contact' | 'time'>('contact')
   const [slotDays] = useState(() => (slots ? localSlotDays() : null))
   const r = routes.find((x) => x.id === route) ?? routes[0]
-  const shownIntro = r.advisorIntro ?? intro
+  const shownIntro = slots ? (r.advisorIntro ?? intro) : intro
 
   return (
-    <div id={id} className="flex scroll-mt-20 flex-col gap-5 rounded-xl border border-border bg-card p-5 sm:p-6">
+    <div id={id} className={cn('flex scroll-mt-20 flex-col gap-5', !bare && 'rounded-xl border border-border bg-card p-5 sm:p-6')}>
       <div className="flex flex-col gap-1">
         <h3 className="font-display text-2xl leading-tight">{title}</h3>
         <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{shownIntro}</p>
@@ -78,6 +84,7 @@ export function EnquiryForm({
                   ))}
                 </ol>
               </div>
+              {afterDone}
             </div>
           </div>
         </ResultCard>

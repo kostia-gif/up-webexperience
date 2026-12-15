@@ -32,6 +32,7 @@ import { aipcOutcomes } from '@/lib/personas/data/framing'
 import { aipcLike, aipcPhases } from '@/lib/personas/data/real-terms'
 import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { LightButton, LightHero } from './billboard'
+import { LinkOverlay } from './link-overlay'
 import { RouteProvider } from './route-context'
 import { PersonaShell } from './shell'
 
@@ -67,7 +68,7 @@ function Body() {
       reviewer={{
         forWho: `${PERSONAS.sarah.name} (lead) and ${PERSONAS.dan.name} (second), on one page. ${PERSONAS.sarah.oneLine}`,
         testing: 'Whether a short, plainly written course page with a course specialist as the main action leads to more conversations than an apply-first page. The routing question inside each form switches the specialist intro and confirmation.',
-        note: 'Copy written in a plain Australian register: no sales phrasing, outcomes stated as capabilities. Graduate stories, reviews and the university comparison are placeholders. Staff are described by role, not named. Figures use the 2027 structure.',
+        note: 'The course guide opens as an overlay from the hero, header and rail, and also sits as a section at the bottom. Copy written in a plain Australian register: no sales phrasing, outcomes stated as capabilities. Graduate stories, reviews and the university comparison are placeholders. Staff are described by role, not named. Figures use the 2027 structure.',
       }}
       mainAction={{ label: 'Talk to a course specialist', href: '#talk', icon: MessageCircle }}
       secondaryAction={{ label: 'Download the course guide', href: '#guide', icon: Download }}
@@ -79,6 +80,23 @@ function Body() {
         { label: 'Apply', href: '/aipc/apply', icon: ClipboardList },
       ]}
     >
+      <LinkOverlay href="#guide" title="Course guide">
+        {(close) => (
+          <EnquiryForm
+            bare
+            title="Full course details to help you decide"
+            intro="Subjects, placement, fees, credit and pathways, as a PDF. We only need an email address."
+            routes={aipcGuideRoutes}
+            cta="Email me the guide"
+            emailOnly
+            afterDone={
+              <button type="button" onClick={close} className="self-start text-sm font-medium underline underline-offset-4 hover:no-underline">
+                Back to what you were reading
+              </button>
+            }
+          />
+        )}
+      </LinkOverlay>
       <main className="pb-24 sm:pb-0">
         <LightHero
           eyebrow="Counselling · Postgraduate · AQF Level 9"
