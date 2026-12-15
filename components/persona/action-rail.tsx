@@ -121,7 +121,11 @@ function IconButton({ label, children, onClick, href, tone = 'plain' }: { label:
  * compact column of icon buttons with tooltips so it never covers the content;
  * from 1536px it expands to the full rail with labels and an inline body.
  */
-export function ActionRail({ primary, secondary, talk }: { primary: RailAction; secondary?: RailAction; talk: TalkConfig }) {
+/**
+ * When `actions` is given the rail shows exactly those (first one primary) and
+ * no talk trio; used where the page's own actions already cover talking.
+ */
+export function ActionRail({ primary, secondary, talk, actions }: { primary: RailAction; secondary?: RailAction; talk: TalkConfig; actions?: RailAction[] }) {
   const out = useHeroScrolledOut()
   const wide = useWide()
   const [mode, setMode] = useState<Mode>(null)
@@ -130,6 +134,39 @@ export function ActionRail({ primary, secondary, talk }: { primary: RailAction; 
   const SecondaryIcon = secondary?.icon ?? MessageSquare
 
   const shown = cn('transition-all duration-300', out ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0')
+
+  if (actions) {
+    return wide ? (
+      <aside aria-label="Actions" className={cn('fixed right-6 top-24 z-20 hidden w-64 flex-col gap-3 rounded-xl border border-border bg-background p-4 shadow-sm xl:flex', shown)}>
+        {actions.map((a, i) => {
+          const Icon = a.icon ?? ArrowRight
+          return (
+            <a
+              key={a.label}
+              href={a.href}
+              className={cn(
+                'inline-flex items-center justify-center gap-2 rounded-md px-4 font-medium',
+                i === 0 ? 'min-h-12 bg-coral text-[15px] text-coral-foreground hover:bg-coral-hover' : 'min-h-11 border border-input text-sm hover:border-foreground',
+              )}
+            >
+              <Icon className="size-4" aria-hidden /> {a.label}
+            </a>
+          )
+        })}
+      </aside>
+    ) : (
+      <aside aria-label="Actions" className={cn('fixed right-4 top-24 z-20 hidden flex-col gap-2 rounded-xl border border-border bg-background p-2 shadow-sm xl:flex', shown)}>
+        {actions.map((a, i) => {
+          const Icon = a.icon ?? ArrowRight
+          return (
+            <IconButton key={a.label} label={a.label} href={a.href} tone={i === 0 ? 'primary' : 'plain'}>
+              <Icon className="size-5" aria-hidden />
+            </IconButton>
+          )
+        })}
+      </aside>
+    )
+  }
 
   return (
     <>

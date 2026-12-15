@@ -70,6 +70,8 @@ export function PersonaShell({
   mainAction,
   secondaryAction,
   talk,
+  railActions,
+  talkInHeader = true,
 }: {
   brand: BrandKey
   children: ReactNode
@@ -82,6 +84,10 @@ export function PersonaShell({
   secondaryAction?: RailAction
   /** Book a call, call, chat. Shown in the rail, the header and the mobile bar. */
   talk?: TalkConfig
+  /** Explicit rail contents, replacing primary, secondary and the talk trio. */
+  railActions?: RailAction[]
+  /** Hide the Talk button in the header and mobile bar when the main action already is a conversation. */
+  talkInHeader?: boolean
 }) {
   const b = BRANDS[brand]
   return (
@@ -101,7 +107,7 @@ export function PersonaShell({
                 <ClipboardList className="size-4 text-primary" aria-hidden /> {applyLabel}
               </a>
             )}
-            {talk && <TalkButton talk={talk} className="hidden min-h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium hover:border-foreground sm:inline-flex 2xl:hidden" />}
+            {talk && talkInHeader && <TalkButton talk={talk} className="hidden min-h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium hover:border-foreground sm:inline-flex 2xl:hidden" />}
             <a
               href={mainAction.href}
               className="hidden min-h-10 items-center rounded-md bg-coral px-4 text-sm font-medium text-coral-foreground hover:bg-coral-hover sm:inline-flex"
@@ -112,7 +118,7 @@ export function PersonaShell({
         </div>
       </header>
       <div className="[&_section]:scroll-mt-24">{children}</div>
-      {talk && <ActionRail primary={mainAction} secondary={secondaryAction} talk={talk} />}
+      {talk && <ActionRail primary={mainAction} secondary={secondaryAction} talk={talk} actions={railActions} />}
       <footer className="border-t border-border bg-muted pb-20 sm:pb-0">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-10 text-sm text-muted-foreground sm:px-8">
           <BrandLogo brand={brand} className="text-foreground" />
@@ -131,7 +137,7 @@ export function PersonaShell({
         >
           {mainAction.label}
         </a>
-        {talk && <TalkButton talk={talk} className="inline-flex min-h-12 items-center gap-1.5 rounded-md border border-input px-4 text-base font-medium" />}
+        {talk && talkInHeader && <TalkButton talk={talk} className="inline-flex min-h-12 items-center gap-1.5 rounded-md border border-input px-4 text-base font-medium" />}
       </div>
     </div>
   )

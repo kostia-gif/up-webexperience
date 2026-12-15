@@ -1,6 +1,6 @@
 'use client'
 
-import { Download, MessageCircle, Star } from 'lucide-react'
+import { ClipboardList, Download, MessageCircle, Star } from 'lucide-react'
 import { InPageNav } from '@/components/course/above-fold'
 import { CourseBreakdown, FormalDetails, FormalHeading } from '@/components/modules/compliance'
 import { EarningPotential } from '@/components/modules/earning-potential'
@@ -72,6 +72,12 @@ function Body() {
       mainAction={{ label: 'Talk to a course specialist', href: '#talk', icon: MessageCircle }}
       secondaryAction={{ label: 'Download the course guide', href: '#guide', icon: Download }}
       talk={{ phone: BRANDS.aipc.phone, person: 'a course specialist', canned: aipcChat, what: 'a 20-minute conversation' }}
+      talkInHeader={false}
+      railActions={[
+        { label: 'Talk', href: '#talk', icon: MessageCircle },
+        { label: 'Download', href: '#guide', icon: Download },
+        { label: 'Apply', href: '/aipc/apply', icon: ClipboardList },
+      ]}
     >
       <main className="pb-24 sm:pb-0">
         <LightHero
