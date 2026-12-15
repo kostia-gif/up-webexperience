@@ -1,3 +1,4 @@
+import type { CannedAnswer } from '@/components/modules/chat-now'
 import type { Breakdown, FormalRow } from '@/components/modules/compliance'
 import type { Earnings } from '@/components/modules/earning-potential'
 import type { EnquiryRoute } from '@/components/modules/enquiry-form'
@@ -122,6 +123,9 @@ export const dipAdvisorRoutes: EnquiryRoute[] = [
   {
     id: 'school',
     label: 'Finishing school this year',
+    heroSub: 'A Level 5 diploma straight after school: how tourism businesses run, with study tours, job fairs and a Walt Disney World case study. NCEA Level 3 meets the entry requirement. Next intake starts 8 February 2027.',
+    advisorIntro: 'I studied tourism here straight from school. I can talk you through entry requirements, Fees Free and the drop-in days at your nearest campus.',
+    holdConfirmation: 'Aroha will text within the hour with the entry checklist, the Fees Free form and a summary you can forward to a parent.',
     hint: 'Year 12 or 13',
     confirmation: 'Aroha will call at your chosen time with the entry requirements, the Fees Free check and the drop-in day dates for your nearest campus.',
     next: ['At your chosen time: a call from Aroha.', 'Afterwards: a summary you can forward to a parent or caregiver.', 'Before the intake: one reminder.'],
@@ -129,6 +133,9 @@ export const dipAdvisorRoutes: EnquiryRoute[] = [
   {
     id: 'working',
     label: 'Working, and thinking about a change',
+    heroSub: 'A Level 5 diploma in how tourism businesses run, taught in a morning or afternoon block so you can keep a part-time job. Special admission from 20 without formal qualifications. Next intake starts 8 February 2027.',
+    advisorIntro: 'I worked two seasons in Queenstown before this role. I can talk you through the class times, special admission if you are 20 or over, and where recent graduates are working.',
+    holdConfirmation: 'Aroha will call to confirm the morning or afternoon block, your entry pathway and Fees Free.',
     hint: 'Retail, hospitality or another job',
     confirmation: 'Aroha will call or email at the time you chose, with the morning and afternoon class options and where recent graduates are working.',
     next: ['At your chosen time: Aroha, by phone or email as you prefer.', 'Afterwards: a one-page summary of what you discussed.', 'Two weeks before the intake: one reminder.'],
@@ -136,6 +143,9 @@ export const dipAdvisorRoutes: EnquiryRoute[] = [
   {
     id: 'family',
     label: 'A parent or family member',
+    heroSub: 'A 32-week Level 5 diploma at five campuses, with fees, student support and graduate outcomes set out plainly for families. Next intake starts 8 February 2027.',
+    advisorIntro: 'I talk to families every week. I can send a summary of fees, student support and graduate outcomes first, then call if you would like to talk.',
+    holdConfirmation: 'Aroha will email a summary of fees, support and outcomes, then call to confirm the start.',
     hint: 'Looking on behalf of someone',
     confirmation: 'Aroha will email a summary of fees, student support and graduate outcomes first, then call at your chosen time if you would like to talk.',
     next: ['Today: the summary for families, as a PDF.', 'At your chosen time: a call, if you would like one.'],
@@ -205,4 +215,11 @@ export const dipFaqs = [
   { q: 'Is tourism management a good career?', a: 'Tourism is a diverse career path that can take you around New Zealand and overseas, with roles from front desk and tour guiding to airline sales and cruise work, and room to move into management.' },
   { q: 'Do I need NCEA Level 3?', a: 'NCEA Level 3 or a Level 4 tourism or travel qualification meets the entry requirement. If you are 20 or over without formal qualifications, special admission may be granted on the basis of relevant work or life experience. Ask an advisor.' },
   { q: 'Can I keep working while I study?', a: 'Classes run Monday to Thursday in a morning or afternoon block, which leaves the rest of the day and Fridays for a part-time job.' },
+]
+
+export const dipChat: CannedAnswer[] = [
+  { q: 'How much does it cost?', a: `${dipFee} plus a $${DIP.levy} student services levy. Free if you qualify for Fees Free, otherwise StudyLink or split payments.` },
+  { q: 'Do I need NCEA Level 3?', a: 'NCEA Level 3 or a Level 4 tourism or travel qualification. If you are 20 or over, special admission may be granted on work or life experience.' },
+  { q: 'Can I work while I study?', a: 'Yes. Classes run Monday to Thursday in a morning or afternoon block, leaving the rest of the day and Fridays free.' },
+  { q: 'When does it start?', a: '8 February 2027 and 31 May 2027, at all five campuses. You can hold a place for 7 days.' },
 ]

@@ -17,6 +17,7 @@ import {
   dipAdvisor,
   dipAdvisorRoutes,
   dipBreakdown,
+  dipChat,
   dipEarnings,
   dipFaqs,
   dipFee,
@@ -30,23 +31,33 @@ import {
   dipRegions,
   resolveDipFunding,
 } from '@/lib/personas/data/nzst-diploma'
-import { PERSONAS } from '@/lib/personas/registry'
+import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { Billboard, HeroButton } from './billboard'
+import { RouteProvider, RoutingChips, useRoute } from './route-context'
 import { PersonaShell } from './shell'
 
 const NAV: [string, string][] = [
-  ['#start', 'Start dates'],
-  ['#outcomes-card', 'Outcomes'],
-  ['#earn', 'Outcomes and earnings'],
-  ['#journey', 'Your 32 weeks'],
-  ['#work', 'Where graduates are'],
-  ['#fees', 'Fees'],
-  ['#advisor', 'Advisor'],
-  ['#structure', 'Modules'],
-  ['#formal', 'Details'],
+  ['#start', 'When can I start?'],
+  ['#outcomes-card', 'What will I do?'],
+  ['#earn', 'Jobs and pay'],
+  ['#journey', '32 weeks'],
+  ['#work', 'Where are graduates?'],
+  ['#fees', 'Cost'],
+  ['#advisor', 'Talk to someone'],
+  ['#structure', 'What will I study?'],
+  ['#formal', 'The formal bit'],
 ]
 
 export function NzstDiplomaPage() {
+  return (
+    <RouteProvider routes={dipAdvisorRoutes}>
+      <Body />
+    </RouteProvider>
+  )
+}
+
+function Body() {
+  const ctx = useRoute()
   return (
     <PersonaShell
       brand="nzst"
@@ -58,6 +69,8 @@ export function NzstDiplomaPage() {
         note: 'Course facts (length, fees, intakes, campuses, entry, careers, special features) are from the live NZST page. Graduate photos, locations, employers and earnings are placeholders.',
       }}
       mainAction={{ label: 'Start 8 Feb 2027', href: '#start' }}
+      secondaryAction={{ label: 'Enquire first', href: '#advisor' }}
+      talk={{ phone: BRANDS.nzst.phone, person: 'Aroha', canned: dipChat, what: 'a 15-minute call' }}
     >
       <main className="pb-24 sm:pb-0">
         <Billboard
@@ -67,7 +80,7 @@ export function NzstDiplomaPage() {
               Turn a love of travel <span className="text-coral">into a career.</span>
             </>
           }
-          sub="A Level 5 diploma in how tourism businesses run: operations, marketing, sustainability and customer service, with study tours, job fairs and a Walt Disney World case study. Next intake starts 8 February 2027."
+          sub={ctx?.current?.heroSub ?? 'A Level 5 diploma in how tourism businesses run: operations, marketing, sustainability and customer service, with study tours, job fairs and a Walt Disney World case study. Next intake starts 8 February 2027.'}
           image="/images/nzst/grad-queenstown.png"
           facts={[
             { label: 'Length', value: `${DIP.weeks} weeks` },
@@ -91,6 +104,8 @@ export function NzstDiplomaPage() {
           footnote="Graduates work as front desk agents, tour guides, travel agents, concierges, airline sales staff and shore excursion staff, in New Zealand and overseas."
         />
 
+        <RoutingChips />
+
         <StartSection
           intakes={[
             { label: '8 Feb 2027', tag: 'Next intake', status: 'open' },
@@ -109,18 +124,18 @@ export function NzstDiplomaPage() {
         <InPageNav items={NAV} />
 
         <CourseOutcomes
-          headline="What you will be able to do"
+          headline="What will I be able to do?"
           image="/images/nzst/grad-rotorua.png"
           imageAlt="A graduate guiding a tour group through geothermal terraces"
           outcomes={dipOutcomes}
           link={{ label: 'See where graduates are working', href: '#work' }}
         />
 
-        <Section id="earn" eyebrow="Career outcomes" title="Graduate outcomes and earnings" tone="muted">
+        <Section id="earn" eyebrow="Career outcomes" title="What jobs and pay can I expect?" tone="muted">
           <EarningPotential e={dipEarnings} />
         </Section>
 
-        <Section id="journey" eyebrow="Course overview" title="What your 32 weeks look like" intro={dipLike}>
+        <Section id="journey" eyebrow="Course overview" title="What will my 32 weeks look like?" intro={dipLike}>
           <WhatYouDo phases={dipPhases} />
         </Section>
 
@@ -128,14 +143,14 @@ export function NzstDiplomaPage() {
           <div className="mx-auto flex max-w-[960px] flex-col gap-1 px-6 pb-6">
             <p className="text-xs font-medium uppercase tracking-wide text-primary">Where graduates are</p>
             <h2 id="work-title" className="font-display text-3xl font-bold uppercase leading-none tracking-tight text-balance md:text-4xl">
-              Graduates at work, in New Zealand and overseas
+              Where are graduates working now?
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground text-pretty">Recent graduates and where they are working now. Names, employers and photos are placeholders.</p>
           </div>
           <StudentWorkWall disciplines={dipRegions} works={dipGraduates} countNoun="graduates" />
         </section>
 
-        <Section id="fees" eyebrow="Fees" title="Fees and payment options">
+        <Section id="fees" eyebrow="Fees" title="What does it cost and how do I pay?">
           <FeesSimple
             total={DIP.fee + DIP.levy}
             totalNote={`${dipFee} course fee plus a $${DIP.levy} student services levy, which covers learning, employment, wellbeing and counselling support. Fees are subject to change. Free if you qualify for Fees Free: check below.`}
@@ -155,29 +170,36 @@ export function NzstDiplomaPage() {
           </Callout>
         </Section>
 
-        <Section id="advisor" eyebrow="Contact" title="Talk to a course advisor" tone="muted">
+        <Section id="advisor" eyebrow="Contact" title="Can I talk to someone first?" tone="muted">
           <Callout eyebrow="Request a call or email">
-            <EnquiryForm title={`Talk to ${dipAdvisor.name}`} intro={dipAdvisor.line} routes={dipAdvisorRoutes} cta="Request contact" />
+            <EnquiryForm title={`Talk to ${dipAdvisor.name}`} intro={dipAdvisor.line} routes={dipAdvisorRoutes} cta="Request contact" slots={{ what: 'a 15-minute call', withWho: dipAdvisor.name }} />
           </Callout>
         </Section>
 
-        <Section id="questions" eyebrow="Questions" title="Frequently asked questions">
-          <div className="flex flex-col gap-2">
-            {dipFaqs.map((q) => (
-              <Expander key={q.q} title={q.q}>
-                <p className="text-pretty">{q.a}</p>
-              </Expander>
-            ))}
-          </div>
+        <Section id="questions" eyebrow="Questions" title="What else do people ask?" dense>
+          <Expander title={`${dipFaqs.length} questions, answered`}>
+            <dl className="flex flex-col gap-4">
+              {dipFaqs.map((q) => (
+                <div key={q.q} className="flex flex-col gap-1">
+                  <dt className="font-medium text-foreground">{q.q}</dt>
+                  <dd className="text-pretty">{q.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </Expander>
         </Section>
 
-        <Section id="structure" eyebrow="Course structure" title={`8 modules, 120 credits, ${DIP.weeks} weeks`} tone="muted">
-          <CourseBreakdown breakdown={dipBreakdown} />
+        <Section id="structure" eyebrow="Course structure" title="What will I study, week by week?" tone="muted" dense>
+          <Expander title={`8 modules, 120 credits, ${DIP.weeks} weeks`}>
+            <CourseBreakdown breakdown={dipBreakdown} />
+          </Expander>
         </Section>
         <section id="formal" aria-labelledby="formal-title" className="hairline-t scroll-mt-20 border-border">
-          <div className="mx-auto flex max-w-[960px] flex-col gap-6 px-6 py-8 md:py-12">
+          <div className="mx-auto flex max-w-[960px] flex-col gap-4 px-6 py-8">
             <FormalHeading />
-            <FormalDetails rows={dipFormal} links={dipLinks} />
+            <Expander title="Show the formal details">
+              <FormalDetails rows={dipFormal} links={dipLinks} />
+            </Expander>
           </div>
         </section>
       </main>

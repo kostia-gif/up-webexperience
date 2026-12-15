@@ -2,6 +2,7 @@
 
 import { Check, MapPin, Phone } from 'lucide-react'
 import { useState } from 'react'
+import { useRoute } from '@/components/persona/route-context'
 import { cn } from '@/lib/utils'
 import type { EnquiryRoute } from './enquiry-form'
 import { RoutingQuestion } from './routing-question'
@@ -45,13 +46,20 @@ export function StartSection({
   const [date, setDate] = useState(intakes[0].label)
   const [picked, setPicked] = useState<Record<string, string>>({})
   const [mode, setMode] = useState<'enrol' | 'enquire'>('enrol')
-  const [route, setRoute] = useState(enquiryRoutes?.[0]?.id ?? '')
+  const ctx = useRoute()
+  const [localRoute, setLocalRoute] = useState(enquiryRoutes?.[0]?.id ?? '')
+  const route = ctx?.route ?? localRoute
+  const setRoute = (id: string) => {
+    setLocalRoute(id)
+    ctx?.setRoute(id)
+  }
   const [name, setName] = useState('')
   const [done, setDone] = useState<'hold' | 'call' | 'enquire' | null>(null)
 
   const intake = intakes.find((i) => i.label === date) ?? intakes[0]
   const ready = groups.every((g) => picked[g.legend])
   const chosenRoute = enquiryRoutes?.find((r) => r.id === route) ?? enquiryRoutes?.[0]
+  const holdText = (ctx?.current?.holdConfirmation) ?? confirmHold
   const summary = groups.map((g) => picked[g.legend]).filter(Boolean).join(', ')
 
   return (
@@ -236,7 +244,7 @@ export function StartSection({
                 {done === 'hold' && (
                   <p>
                     <span className="font-medium">Place held{name ? `, ${name}` : ''}.</span> {summary ? `${summary}, ` : ''}
-                    {date}. {confirmHold}
+                    {date}. {holdText}
                   </p>
                 )}
                 {done === 'call' && (

@@ -121,9 +121,9 @@ export function Pill({ active, onClick, children }: { active?: boolean; onClick?
   )
 }
 
-export function Expander({ title, children, defaultOpen = false }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
+export function Expander({ title, children, defaultOpen = false, open }: { title: string; children: ReactNode; defaultOpen?: boolean; open?: boolean }) {
   return (
-    <details className="group rounded-lg border border-border bg-card" open={defaultOpen}>
+    <details className="group rounded-lg border border-border bg-card" open={open ?? defaultOpen}>
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />

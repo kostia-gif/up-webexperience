@@ -28,7 +28,9 @@ export function StoriesMatched({
   id?: string
 }) {
   const [filter, setFilter] = useState(filters[0].id)
-  const shown = stories.filter((s) => s.filter === filter)
+  const [all, setAll] = useState(false)
+  const matching = stories.filter((s) => s.filter === filter)
+  const shown = all ? matching : matching.slice(0, 6)
   return (
     <div id={id} className="flex scroll-mt-20 flex-col gap-5">
       <div className="flex flex-col gap-3">
@@ -62,6 +64,11 @@ export function StoriesMatched({
         ))}
         {shown.length === 0 && <li className="text-sm text-muted-foreground">No stories for this filter yet.</li>}
       </ul>
+      {matching.length > 6 && !all && (
+        <button type="button" onClick={() => setAll(true)} className="self-start text-sm font-medium text-primary underline underline-offset-4 hover:no-underline">
+          Show {matching.length - 6} more graduates
+        </button>
+      )}
     </div>
   )
 }
