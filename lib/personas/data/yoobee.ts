@@ -234,10 +234,10 @@ export const cmFinderCourses: FinderCourse[] = [
 ]
 
 export const cmAdvisor: Advisor = {
-  name: 'Sam',
-  role: 'Student advisor, Yoobee',
-  photo: '/images/advisors/yoobee-sam.png',
-  line: 'I completed this certificate at 28 after six years in retail. I can talk you through whether the course is a good fit and what the first month involves.',
+  name: 'a course advisor',
+  role: 'Course advisor, Yoobee',
+  photo: '',
+  line: 'Course advisors talk you through whether the course is a good fit, the part-time option, Fees Free and what the first month involves. They are not a sales team.',
 }
 
 export const cmNext: PathStep[] = [
