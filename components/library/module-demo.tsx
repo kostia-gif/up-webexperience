@@ -120,14 +120,10 @@ export function ModuleDemo({ slug, brand }: { slug: string; brand: BrandKey }) {
       )
     case 'specialist-panel':
       return (
-        <SpecialistPanel
-          specialists={[
+        <SpecialistPanel specialists={[
             { name: 'Dr Helen Whitmore', years: '30 years practising', expertise: 'Community mental health, clinical supervision', photo: '/images/aipc/program-director.png' },
             { name: 'Daniel Okafor', years: '12 years practising', expertise: 'Youth and family counselling', photo: '/images/advisors/aipc-daniel.png' },
-          ]}
-          days={A.aipcTutors[0].slots!}
-          what="a 20-minute conversation with a course specialist"
-        />
+          ]} routes={A.aipcGuideRoutes} intro="Our course specialists are practising counsellors." what="a 20-minute conversation with a course specialist" />
       )
     case 'course-guide':
       return <EnquiryForm title="Download the course guide" intro="Everything on the page, as a PDF. An email address is all we ask for." routes={F.aipcGuideRoute} cta="Send me the guide" emailOnly />

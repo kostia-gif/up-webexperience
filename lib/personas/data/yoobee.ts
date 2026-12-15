@@ -12,6 +12,7 @@ import type { Story } from '@/components/modules/stories-matched'
 import type { Work } from '@/components/modules/student-work-wall'
 import type { PlannerMode } from '@/components/modules/week-planner'
 import type { GradEmployer } from '@/components/modules/where-graduates-went'
+import type { CannedAnswer } from '@/components/modules/chat-now'
 import type { Earnings } from '@/components/modules/earning-potential'
 
 /* Creative Media, for Plan B */
@@ -233,10 +234,10 @@ export const cmFinderCourses: FinderCourse[] = [
 ]
 
 export const cmAdvisor: Advisor = {
-  name: 'Sam',
-  role: 'Student advisor, Yoobee',
-  photo: '/images/advisors/yoobee-sam.png',
-  line: 'I completed this certificate at 28 after six years in retail. I can talk you through whether the course is a good fit and what the first month involves.',
+  name: 'a course advisor',
+  role: 'Course advisor, Yoobee',
+  photo: '',
+  line: 'Course advisors talk you through whether the course is a good fit, the part-time option, Fees Free and what the first month involves. They are not a sales team.',
 }
 
 export const cmNext: PathStep[] = [
@@ -249,22 +250,31 @@ export const cmAdvisorRoutes: EnquiryRoute[] = [
   {
     id: 'working',
     label: 'Working or studying something else',
+    heroSub: 'Animation, film and design in one certificate, built around a job: part-time over 38 weeks with two live classes a day you can attend half of. Next class starts 8 February 2027.',
+    advisorIntro: 'Course advisors talk to many people who are working and weighing up a change: the part-time option, Fees Free, and where last year\u2019s graduates went.',
+    holdConfirmation: 'A course advisor will call to talk through the part-time timetable, Fees Free and your start.',
     hint: 'Considering a change',
-    confirmation: 'Sam will call or email at the time you chose, with graduate outcomes for the course and details of the part-time option.',
-    next: ['At your chosen time: Sam, by phone or email as you prefer.', 'Afterwards: a one-page summary of what you discussed.', 'Two weeks before the intake: one reminder.'],
+    confirmation: 'A course advisor will call or email at the time you chose, with graduate outcomes for the course and details of the part-time option.',
+    next: ['At your chosen time: a course advisor, by phone or email as you prefer.', 'Afterwards: a one-page summary of what you discussed.', 'Two weeks before the intake: one reminder.'],
   },
   {
     id: 'school',
     label: 'Finishing school',
+    heroSub: 'Animation, film and design in one certificate, straight after school. Nineteen weeks full-time, online or on campus, and a portfolio at the end. Next class starts 8 February 2027.',
+    advisorIntro: 'If you are finishing school this year, a course advisor can tell you about campus visits, the holiday programme and what the first weeks are like.',
+    holdConfirmation: 'A course advisor will call with campus visit dates and the Fees Free form, and can talk to a parent or caregiver too.',
     hint: 'This year or last',
-    confirmation: 'Sam will call at your chosen time with campus visit dates and holiday programme details.',
-    next: ['At your chosen time: a call from Sam.', 'Afterwards: a summary you can forward to a parent.', 'Before the intake: one reminder.'],
+    confirmation: 'A course advisor will call at your chosen time with campus visit dates and holiday programme details.',
+    next: ['At your chosen time: a call from a course advisor.', 'Afterwards: a summary you can forward to a parent.', 'Before the intake: one reminder.'],
   },
   {
     id: 'parent',
     label: 'A parent',
+    heroSub: 'A Level 4 certificate in animation, film and design, 19 weeks full-time, with graduate outcomes, fees and student support set out plainly for families. Next class starts 8 February 2027.',
+    advisorIntro: 'Course advisors talk to parents most weeks. They can send a summary of outcomes, fees and student support first, then call if you would like to talk it through.',
+    holdConfirmation: 'A course advisor will email a summary of outcomes, fees and support, then call to confirm the start.',
     hint: 'Looking on behalf of someone',
-    confirmation: 'Sam will email a summary of outcomes, fees and student support first, then call at your chosen time if you would like to talk.',
+    confirmation: 'A course advisor will email a summary of outcomes, fees and student support first, then call at your chosen time if you would like to talk.',
     next: ['Today: the summary for parents, as a PDF.', 'At your chosen time: a call, if you would like one.'],
   },
 ]
@@ -343,4 +353,11 @@ export const animParentSummary: SummaryLine[] = [
   { label: 'Where graduates go', value: 'Weta FX, PikPok, Mukpuddy, freelance' },
   { label: 'Class size', value: 'Max 18, with industry tutors' },
   { label: 'Support', value: 'Learning support, counsellor on campus, pathway to degree' },
+]
+
+export const cmChat: CannedAnswer[] = [
+  { q: 'Is it really free?', a: 'If you are a New Zealand citizen or resident in your first year of tertiary study, Fees Free covers the $4,753. Otherwise it is $4,753 total, with split payments or a StudyLink loan.' },
+  { q: 'Can I keep my job?', a: 'Yes. Part-time runs over 38 weeks, with two live classes a day that you attend half of. Missed classes are recorded.' },
+  { q: 'What do I need?', a: 'A laptop or desktop that runs Adobe apps, a webcam, and NCEA Level 2. Software is included in the fee.' },
+  { q: 'When does it start?', a: '8 February 2027, then 12 July 2027. You can hold a place for 7 days with no payment.' },
 ]

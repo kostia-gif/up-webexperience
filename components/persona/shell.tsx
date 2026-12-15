@@ -1,10 +1,11 @@
 'use client'
 
-import { ArrowLeft, Info, Plane } from 'lucide-react'
+import { ArrowLeft, ClipboardList, Info, Plane } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { BRAND_FONTS } from '@/lib/personas/fonts'
 import { BRANDS, type BrandKey } from '@/lib/personas/registry'
 import { cn } from '@/lib/utils'
+import { ActionRail, TalkButton, type RailAction, type TalkConfig } from './action-rail'
 
 export function BrandLogo({ brand, className }: { brand: BrandKey; className?: string }) {
   if (brand === 'aipc') {
@@ -67,14 +68,26 @@ export function PersonaShell({
   applyLabel = 'Apply',
   reviewer,
   mainAction,
+  secondaryAction,
+  talk,
+  railActions,
+  talkInHeader = true,
 }: {
   brand: BrandKey
   children: ReactNode
   applyHref?: string
   applyLabel?: string
   reviewer: { forWho: string; testing: string; note?: string }
-  /** Carried alone in the sticky bar on small screens. */
-  mainAction: { label: string; href: string }
+  /** Carried in the header, the desktop rail and the mobile bar. */
+  mainAction: RailAction
+  /** Second action for the desktop rail. */
+  secondaryAction?: RailAction
+  /** Book a call, call, chat. Shown in the rail, the header and the mobile bar. */
+  talk?: TalkConfig
+  /** Explicit rail contents, replacing primary, secondary and the talk trio. */
+  railActions?: RailAction[]
+  /** Hide the Talk button in the header and mobile bar when the main action already is a conversation. */
+  talkInHeader?: boolean
 }) {
   const b = BRANDS[brand]
   return (
@@ -89,9 +102,12 @@ export function PersonaShell({
             <a href={b.href} className="hover:underline underline-offset-4">
               Courses
             </a>
-            <a href={applyHref} className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4">
-              {applyLabel}
-            </a>
+            {applyHref !== mainAction.href && (
+              <a href={applyHref} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium hover:border-foreground">
+                <ClipboardList className="size-4 text-primary" aria-hidden /> {applyLabel}
+              </a>
+            )}
+            {talk && talkInHeader && <TalkButton talk={talk} className="hidden min-h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium hover:border-foreground sm:inline-flex 2xl:hidden" />}
             <a
               href={mainAction.href}
               className="hidden min-h-10 items-center rounded-md bg-coral px-4 text-sm font-medium text-coral-foreground hover:bg-coral-hover sm:inline-flex"
@@ -102,6 +118,7 @@ export function PersonaShell({
         </div>
       </header>
       <div className="[&_section]:scroll-mt-24">{children}</div>
+      {talk && <ActionRail primary={mainAction} secondary={secondaryAction} talk={talk} actions={railActions} />}
       <footer className="border-t border-border bg-muted pb-20 sm:pb-0">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-10 text-sm text-muted-foreground sm:px-8">
           <BrandLogo brand={brand} className="text-foreground" />
@@ -113,13 +130,14 @@ export function PersonaShell({
           </p>
         </div>
       </footer>
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 p-3 backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-border bg-background/95 p-3 backdrop-blur sm:hidden">
         <a
           href={mainAction.href}
-          className="flex min-h-12 items-center justify-center rounded-md bg-coral text-base font-medium text-coral-foreground hover:bg-coral-hover"
+          className="flex min-h-12 flex-1 items-center justify-center rounded-md bg-coral text-base font-medium text-coral-foreground hover:bg-coral-hover"
         >
           {mainAction.label}
         </a>
+        {talk && talkInHeader && <TalkButton talk={talk} className="inline-flex min-h-12 items-center gap-1.5 rounded-md border border-input px-4 text-base font-medium" />}
       </div>
     </div>
   )

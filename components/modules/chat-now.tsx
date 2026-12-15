@@ -30,7 +30,7 @@ export function ChatNow({ canned, person, id }: { canned: CannedAnswer[]; person
     <div id={id} className="flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 text-sm">
         <span className="font-medium">Chat now</span>
-        <span className="text-xs text-muted-foreground">Answers in seconds. {person} is online for anything else.</span>
+        <span className="text-xs text-muted-foreground">Answers in seconds. {person[0].toUpperCase() + person.slice(1)} is online for anything else.</span>
       </div>
       <ul className="flex h-64 flex-col gap-2 overflow-y-auto p-4 text-sm" aria-live="polite">
         {msgs.map((m, i) => (
