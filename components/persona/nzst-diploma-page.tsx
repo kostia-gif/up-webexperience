@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDown, CalendarClock, MessageCircle } from 'lucide-react'
+import { CalendarClock, ClipboardList, MessageCircle } from 'lucide-react'
 import { InPageNav } from '@/components/course/above-fold'
 import { CourseBreakdown, FormalDetails, FormalHeading } from '@/components/modules/compliance'
 import { EarningPotential } from '@/components/modules/earning-potential'
@@ -60,16 +60,16 @@ function Body() {
   return (
     <PersonaShell
       brand="nzst"
-      applyHref="#start"
+      applyHref="/nzst/apply"
       applyLabel="Enrol"
       reviewer={{
         forWho: `${PERSONAS.dreams.name} (Level 4 and 5 Tourism, 24% of NZST enrolments). ${PERSONAS.dreams.oneLine}`,
         testing: 'The Yoobee template applied to NZST: billboard straight into a start date with enrol or enquire, outcomes, where graduates are, fees and an advisor. Does the same flow work for a similar audience buying the chance to travel?',
         note: 'Course facts (length, fees, intakes, campuses, entry, careers, special features) are from the live NZST page. Graduate photos, locations, employers and earnings are placeholders.',
       }}
-      mainAction={{ label: 'Start 8 Feb 2027', href: '#start' }}
-      secondaryAction={{ label: 'Enquire first', href: '#advisor' }}
-      talk={{ phone: BRANDS.nzst.phone, person: 'Aroha', canned: dipChat, what: 'a 15-minute call' }}
+      mainAction={{ label: 'Enrol', href: '/nzst/apply', icon: ClipboardList }}
+      secondaryAction={{ label: 'Enquire first', href: '#advisor', icon: MessageCircle }}
+      talk={{ phone: BRANDS.nzst.phone, person: 'a course advisor', canned: dipChat, what: 'a 15-minute call' }}
     >
       <main className="pb-24 sm:pb-0">
         <Billboard
@@ -89,11 +89,11 @@ function Body() {
           ]}
           actions={
             <>
-              <HeroButton href="#start" primary>
-                <ArrowDown className="size-5" aria-hidden /> Start 8 Feb 2027
+              <HeroButton href="/nzst/apply" primary>
+                <ClipboardList className="size-5" aria-hidden /> Enrol
               </HeroButton>
               <HeroButton href="#start">
-                <CalendarClock className="size-5" aria-hidden /> Start later
+                <CalendarClock className="size-5" aria-hidden /> Pick a start date
               </HeroButton>
               <HeroButton href="#advisor">
                 <MessageCircle className="size-5" aria-hidden /> Talk to an advisor
@@ -112,10 +112,10 @@ function Body() {
             { legend: 'Which campus is closest?', items: DIP.campuses.map((c) => ({ name: c })) },
             { legend: 'Morning or afternoon classes?', icon: 'none', items: [{ name: 'Morning' }, { name: 'Afternoon' }] },
           ]}
-          advisor={{ name: dipAdvisor.name, role: 'course advisor', photo: dipAdvisor.photo, href: '#advisor' }}
+          advisor={{ name: 'a course advisor', href: '#advisor' }}
           enquiryRoutes={dipAdvisorRoutes}
           intro="Choose a date, a campus and a class time, then leave your name and number. We hold your place for 7 days and text you. No payment or application yet. Or enquire first if you have questions."
-          confirmHold="Your place is held for 7 days. This is not an enrolment and nothing is decided until you confirm. We have texted you, and Aroha will call to talk through Fees Free and your start."
+          confirmHold="Your place is held for 7 days. This is not an enrolment and nothing is decided until you confirm. We have texted you, and a course advisor will call to talk through Fees Free and your start."
         />
 
         <InPageNav items={NAV} />
@@ -160,7 +160,7 @@ function Body() {
               'Pay up front, in full, before the start date',
             ]}
             talkHref="#advisor"
-            talkLabel="a quick call with Aroha"
+            talkLabel="a quick call with a course advisor"
           />
           <Callout eyebrow="Fees Free eligibility">
             <InstantCheck title="Am I eligible for Fees Free?" intro="Three questions. Fees Free covers the first year of tertiary study for New Zealand citizens and residents." questions={dipFundingQuestions} resolve={resolveDipFunding} ctaLabel="Check" placeholderNote="Fees Free rules as published for 2027, to be confirmed." />
@@ -169,7 +169,7 @@ function Body() {
 
         <Section id="advisor" eyebrow="Contact" title="Can I talk to someone first?" tone="muted">
           <Callout eyebrow="Request a call or email">
-            <EnquiryForm title={`Talk to ${dipAdvisor.name}`} intro={dipAdvisor.line} routes={dipAdvisorRoutes} cta="Request contact" slots={{ what: 'a 15-minute call', withWho: dipAdvisor.name }} />
+            <EnquiryForm title="Talk to a course advisor" intro={dipAdvisor.line} routes={dipAdvisorRoutes} cta="Request contact" slots={{ what: 'a 15-minute call', withWho: 'a course advisor' }} />
           </Callout>
         </Section>
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDown, CalendarClock, MessageCircle } from 'lucide-react'
+import { CalendarClock, ClipboardList, MessageCircle } from 'lucide-react'
 import { InPageNav } from '@/components/course/above-fold'
 import { CourseBreakdown, FormalDetails, FormalHeading } from '@/components/modules/compliance'
 import { EarningPotential } from '@/components/modules/earning-potential'
@@ -54,16 +54,16 @@ function Body() {
   return (
     <PersonaShell
       brand="yoobee"
-      applyHref="#start"
+      applyHref="/yoobee/apply"
       applyLabel="Enrol"
       reviewer={{
         forWho: `${PERSONAS['plan-b'].name} (64% of Yoobee students). ${PERSONAS['plan-b'].oneLine}`,
         testing: 'Whether the Option A billboard leading straight to cost and a start date, followed by outcomes and what you will make, is enough for an adult with commitments to enrol. Compare with the online-only view.',
         note: 'Hero leads straight into the Option A start-date band, with enrol or enquire in one place. The timetable is stated plainly: two live classes a day, 10am and 1pm; part-time over 38 weeks for people keeping a job.',
       }}
-      mainAction={{ label: 'Start 8 Feb 2027', href: '#start' }}
-      secondaryAction={{ label: 'Enquire first', href: '#advisor' }}
-      talk={{ phone: BRANDS.yoobee.phone, person: 'Sam', canned: cmChat, what: 'a 15-minute call' }}
+      mainAction={{ label: 'Enrol', href: '/yoobee/apply', icon: ClipboardList }}
+      secondaryAction={{ label: 'Enquire first', href: '#advisor', icon: MessageCircle }}
+      talk={{ phone: BRANDS.yoobee.phone, person: 'a course advisor', canned: cmChat, what: 'a 15-minute call' }}
     >
       <main className="pb-24 sm:pb-0">
         <Billboard
@@ -83,11 +83,11 @@ function Body() {
           ]}
           actions={
             <>
-              <HeroButton href="#start" primary>
-                <ArrowDown className="size-5" aria-hidden /> Start 8 Feb 2027
+              <HeroButton href="/yoobee/apply" primary>
+                <ClipboardList className="size-5" aria-hidden /> Enrol
               </HeroButton>
               <HeroButton href="#start">
-                <CalendarClock className="size-5" aria-hidden /> Start later
+                <CalendarClock className="size-5" aria-hidden /> Pick a start date
               </HeroButton>
               <HeroButton href="#advisor">
                 <MessageCircle className="size-5" aria-hidden /> Talk to an advisor
@@ -105,10 +105,10 @@ function Body() {
           groups={[
             { legend: 'How will you study?', icon: 'none', items: [{ name: 'Online, full-time', note: '19 weeks' }, { name: 'Online, part-time', note: '38 weeks' }, { name: 'On campus', note: 'Auckland, Wellington, Christchurch' }] },
           ]}
-          advisor={{ name: cmAdvisor.name, role: 'course advisor', photo: cmAdvisor.photo, href: '#advisor' }}
+          advisor={{ name: 'a course advisor', href: '#advisor' }}
           enquiryRoutes={cmAdvisorRoutes}
           intro="Choose a date and how you will study, then leave your name and number. We hold your place for 7 days and text you. No payment or application yet. Or enquire first if you have questions."
-          confirmHold="Your place is held for 7 days. This is not an enrolment and nothing is decided until you confirm. We have texted you, and Sam will call to talk through Fees Free and your start."
+          confirmHold="Your place is held for 7 days. This is not an enrolment and nothing is decided until you confirm. We have texted you, and a course advisor will call to talk through Fees Free and your start."
         />
 
         <InPageNav items={NAV} />
@@ -151,7 +151,7 @@ function Body() {
             ]}
             facts={CM_FEE_FACTS}
             talkHref="#advisor"
-            talkLabel="a quick call with Sam"
+            talkLabel="a quick call with a course advisor"
           />
           <Callout eyebrow="Fees Free eligibility">
             <InstantCheck title="Am I eligible for Fees Free?" intro="Three questions. Fees Free covers the first year of tertiary study for New Zealand citizens and residents." questions={cmFundingQuestions} resolve={(a) => resolveCmFunding(a, { enrol: '#start', talk: '#advisor' })} ctaLabel="Check" placeholderNote="Fees Free rules as published for 2027, to be confirmed." />
@@ -160,7 +160,7 @@ function Body() {
 
         <Section id="advisor" eyebrow="Contact" title="Can I talk to someone first?" tone="muted">
           <Callout eyebrow="Request a call or email">
-            <EnquiryForm title={`Talk to ${cmAdvisor.name}`} intro={cmAdvisor.line} routes={cmAdvisorRoutes} cta="Request contact" slots={{ what: 'a 15-minute call', withWho: cmAdvisor.name }} />
+            <EnquiryForm title="Talk to a course advisor" intro={cmAdvisor.line} routes={cmAdvisorRoutes} cta="Request contact" slots={{ what: 'a 15-minute call', withWho: 'a course advisor' }} />
           </Callout>
         </Section>
 

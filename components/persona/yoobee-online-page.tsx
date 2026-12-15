@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDown, Check, Laptop } from 'lucide-react'
+import { CalendarClock, Check, ClipboardList, Laptop } from 'lucide-react'
 import { InPageNav } from '@/components/course/above-fold'
 import { CourseBreakdown, FormalDetails, FormalHeading } from '@/components/modules/compliance'
 import { EarningPotential } from '@/components/modules/earning-potential'
@@ -53,16 +53,16 @@ function Body() {
   return (
     <PersonaShell
       brand="yoobee"
-      applyHref="#start"
+      applyHref="/yoobee/apply"
       applyLabel="Enrol"
       reviewer={{
         forWho: `${PERSONAS['plan-b'].name}, studying online from anywhere in New Zealand.`,
         testing: 'A comparison with the blended page: online is about buying and signing up. Enrol at the top, outcomes and portfolios as the proof, simple pricing, and nothing that needs a conversation. Same February and July intakes as the blended page.',
         note: 'Hero leads straight into the Option A start-date band. Enrol or enquire in one place; no separate advisor section. Weekly load stated once: about 15 hours live plus 20 of project work full-time, half that part-time.',
       }}
-      mainAction={{ label: 'Enrol now', href: '#start' }}
+      mainAction={{ label: 'Enrol', href: '/yoobee/apply', icon: ClipboardList }}
       secondaryAction={{ label: 'See pricing', href: '#fees' }}
-      talk={{ phone: BRANDS.yoobee.phone, person: 'Sam', canned: cmChat, what: 'a 15-minute call' }}
+      talk={{ phone: BRANDS.yoobee.phone, person: 'a course advisor', canned: cmChat, what: 'a 15-minute call' }}
     >
       <main className="pb-24 sm:pb-0">
         <Billboard
@@ -82,8 +82,11 @@ function Body() {
           ]}
           actions={
             <>
-              <HeroButton href="#start" primary>
-                <ArrowDown className="size-5" aria-hidden /> Enrol now
+              <HeroButton href="/yoobee/apply" primary>
+                <ClipboardList className="size-5" aria-hidden /> Enrol
+              </HeroButton>
+              <HeroButton href="#start">
+                <CalendarClock className="size-5" aria-hidden /> Pick a start date
               </HeroButton>
               <HeroButton href="#fees">See pricing</HeroButton>
             </>
@@ -97,7 +100,7 @@ function Body() {
             { label: '12 Jul 2027', tag: 'Mid-year', status: 'open' },
           ]}
           groups={[{ legend: 'Pace', icon: 'none', items: [{ name: 'Full-time', note: '19 weeks' }, { name: 'Part-time', note: '38 weeks' }] }]}
-          advisor={{ name: 'Sam', role: 'course advisor', photo: '/images/advisors/yoobee-sam.png', href: '#start' }}
+          advisor={{ name: 'a course advisor', href: '#start' }}
           enquiryRoutes={cmAdvisorRoutes}
           holdLabel="Enrol for"
           intro="Choose a date and a pace, then leave your name and number. Enrolment takes about three minutes and you can withdraw within two weeks for a full refund. Or enquire first."

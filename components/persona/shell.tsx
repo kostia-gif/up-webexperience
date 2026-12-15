@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowLeft, Info, Plane } from 'lucide-react'
+import { ArrowLeft, ClipboardList, Info, Plane } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { BRAND_FONTS } from '@/lib/personas/fonts'
 import { BRANDS, type BrandKey } from '@/lib/personas/registry'
@@ -96,9 +96,11 @@ export function PersonaShell({
             <a href={b.href} className="hover:underline underline-offset-4">
               Courses
             </a>
-            <a href={applyHref} className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4">
-              {applyLabel}
-            </a>
+            {applyHref !== mainAction.href && (
+              <a href={applyHref} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium hover:border-foreground">
+                <ClipboardList className="size-4 text-primary" aria-hidden /> {applyLabel}
+              </a>
+            )}
             {talk && <TalkButton talk={talk} className="hidden min-h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium hover:border-foreground sm:inline-flex 2xl:hidden" />}
             <a
               href={mainAction.href}

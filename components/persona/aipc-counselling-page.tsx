@@ -1,6 +1,6 @@
 'use client'
 
-import { Briefcase, Download, MessageCircle, Star } from 'lucide-react'
+import { Download, MessageCircle, Star } from 'lucide-react'
 import { InPageNav } from '@/components/course/above-fold'
 import { CourseBreakdown, FormalDetails, FormalHeading } from '@/components/modules/compliance'
 import { EarningPotential } from '@/components/modules/earning-potential'
@@ -8,7 +8,6 @@ import { EnquiryForm } from '@/components/modules/enquiry-form'
 import { FeesSimple } from '@/components/modules/fees-simple'
 import { CourseOutcomes } from '@/components/modules/framing'
 import { InstantCheck } from '@/components/modules/instant-check'
-import { PeopleCards } from '@/components/modules/people-cards'
 import { Callout, DateList, WhatItsLike, WhatYouDo } from '@/components/modules/real-terms'
 import { StoriesMatched } from '@/components/modules/stories-matched'
 import { CompareTable } from '@/components/modules/compare-table'
@@ -22,12 +21,10 @@ import {
   aipcCreditQuestions,
   aipcEarnings,
   aipcGuideRoutes,
-  aipcJobsNearYou,
   aipcQuestions,
   aipcReviews,
   aipcStories,
   aipcStoryFilters,
-  aipcTeachers,
   resolveCredit,
 } from '@/lib/personas/data/aipc'
 import { aipcBreakdown, aipcFormal, aipcLinks } from '@/lib/personas/data/compliance'
@@ -35,7 +32,7 @@ import { aipcOutcomes } from '@/lib/personas/data/framing'
 import { aipcLike, aipcPhases } from '@/lib/personas/data/real-terms'
 import { BRANDS, PERSONAS } from '@/lib/personas/registry'
 import { LightButton, LightHero } from './billboard'
-import { RouteProvider, useRoute } from './route-context'
+import { RouteProvider } from './route-context'
 import { PersonaShell } from './shell'
 
 const NAV: [string, string][] = [
@@ -63,19 +60,17 @@ export function AipcCounsellingPage() {
 }
 
 function Body() {
-  const ctx = useRoute()
-  const isField = ctx?.route === 'field'
   return (
     <PersonaShell
       brand="aipc"
-      applyHref="#start"
+      applyHref="/aipc/apply"
       reviewer={{
         forWho: `${PERSONAS.sarah.name} (lead) and ${PERSONAS.dan.name} (second), on one page. ${PERSONAS.sarah.oneLine}`,
-        testing: 'Whether a short, plainly written course page with a course specialist as the main action leads to more conversations than an apply-first page. The routing question inside each form switches the specialist intro and confirmation; choosing "Working and thinking about a change" also opens the jobs panel.',
-        note: 'Copy written in a plain Australian register: no sales phrasing, outcomes stated as capabilities. Teaching staff, graduate stories, reviews, job counts and the university comparison are placeholders. Figures use the 2027 structure.',
+        testing: 'Whether a short, plainly written course page with a course specialist as the main action leads to more conversations than an apply-first page. The routing question inside each form switches the specialist intro and confirmation.',
+        note: 'Copy written in a plain Australian register: no sales phrasing, outcomes stated as capabilities. Graduate stories, reviews and the university comparison are placeholders. Staff are described by role, not named. Figures use the 2027 structure.',
       }}
-      mainAction={{ label: 'Talk to a course specialist', href: '#talk' }}
-      secondaryAction={{ label: 'Download the course guide', href: '#guide' }}
+      mainAction={{ label: 'Talk to a course specialist', href: '#talk', icon: MessageCircle }}
+      secondaryAction={{ label: 'Download the course guide', href: '#guide', icon: Download }}
       talk={{ phone: BRANDS.aipc.phone, person: 'a course specialist', canned: aipcChat, what: 'a 20-minute conversation' }}
     >
       <main className="pb-24 sm:pb-0">
@@ -120,25 +115,6 @@ function Body() {
 
         <Section id="earn" eyebrow="Career outcomes" title="What jobs and pay can I expect?" tone="muted">
           <EarningPotential e={aipcEarnings} />
-          <Expander key={String(isField)} title="Jobs and pay near you" open={isField}>
-            <div className="flex flex-col gap-4 text-foreground">
-              <p className="flex items-start gap-2 text-[15px] leading-relaxed">
-                <Briefcase className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
-                <span>
-                  <span className="font-display text-2xl font-bold leading-none">{aipcJobsNearYou.count.toLocaleString('en-AU')}</span> counselling roles advertised {aipcJobsNearYou.window}
-                  <Placeholder className="ml-2 align-middle" />
-                </span>
-              </p>
-              <ul className="flex flex-wrap gap-2" aria-label="Job titles">
-                {aipcJobsNearYou.titles.map((t) => (
-                  <li key={t} className="rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-xs text-muted-foreground">Source: {aipcJobsNearYou.source}. Live count is illustrative in this prototype.</p>
-            </div>
-          </Expander>
         </Section>
 
         <Section id="like" eyebrow="The course" title="How does the course work?">
@@ -149,17 +125,27 @@ function Body() {
           <WhatYouDo phases={aipcPhases} />
         </Section>
 
-        <Section id="tutors" eyebrow="Your teaching staff" title="Who will teach me?" intro="Counsellors who teach on the degree and continue to practise.">
-          <PeopleCards people={aipcTeachers} />
+        <Section id="tutors" eyebrow="Your teaching staff" title="Who will teach me?" dense>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              { h: 'Practising counsellors', b: 'Every subject is taught by a registered counsellor with a current caseload, so examples come from this year\u2019s practice, not a textbook.' },
+              { h: 'Supervised placement', b: 'Your 200 placement hours are supervised by an accredited clinical supervisor, with at least 40 hours of direct client contact.' },
+              { h: 'Small live tutorials', b: 'One live online tutorial a week in groups of about fifteen, recorded if you miss it.' },
+            ].map((x) => (
+              <div key={x.h} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-5">
+                <h3 className="text-lg font-medium leading-snug">{x.h}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{x.b}</p>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section id="talk" eyebrow="Talk to us" title="Can I talk to someone first?" intro="A 20-minute conversation with a practising counsellor about the course, how it fits your situation, and any credit for prior study. Request a call back, or pick a time.">
           <Callout eyebrow="Request a call back, or pick a time">
             <SpecialistPanel
               specialists={[
-                { name: 'Dr Helen Whitmore', years: '30 years practising', expertise: 'Community mental health, clinical supervision', photo: '/images/aipc/program-director.png' },
-                { name: 'Daniel Okafor', years: '12 years practising', expertise: 'Youth and family counselling, credit for prior experience', photo: '/images/advisors/aipc-daniel.png' },
-                { name: 'Megan Hart', years: '9 years practising', expertise: 'Relationship counselling, career changers', photo: '/images/advisors/aipc-megan.png' },
+                { name: 'Practising counsellors', years: '9 to 30 years in practice', expertise: 'Community mental health, youth and family, relationships' },
+                { name: 'Credit assessors', years: 'Admissions team', expertise: 'Recognition of prior learning and credit transfer' },
               ]}
               routes={aipcGuideRoutes}
               intro="Our course specialists are practising counsellors. Whoever is free at your time will call."
@@ -235,8 +221,8 @@ function Body() {
             action={
               <p className="text-sm text-muted-foreground">
                 Four intakes a year.{' '}
-                <a href="#start" className="underline underline-offset-4">
-                  Apply (not in prototype)
+                <a href="/aipc/apply" className="underline underline-offset-4">
+                  Start your application
                 </a>
               </p>
             }

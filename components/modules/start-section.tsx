@@ -1,16 +1,15 @@
 'use client'
 
-import { Check, MapPin, Phone } from 'lucide-react'
+import { Check, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { useRoute } from '@/components/persona/route-context'
 import { cn } from '@/lib/utils'
 import type { EnquiryRoute } from './enquiry-form'
 import { RoutingQuestion } from './routing-question'
-import { Avatar } from './ui'
 
 export type StartIntake = { label: string; tag: string; status: 'open' | 'filling' | 'waitlist' | 'later' }
 export type StartGroup = { legend: string; items: { name: string; note?: string }[]; icon?: 'map' | 'none' }
-export type StartAdvisor = { name: string; role: string; photo?: string; href: string }
+export type StartAdvisor = { name: string; role?: string; photo?: string; href: string }
 
 const STATUS_LABEL = { open: 'Places available', filling: 'Filling', waitlist: 'Waitlist', later: 'Register interest' }
 
@@ -230,9 +229,11 @@ export function StartSection({
 
           {!done && (
             <a href={advisor.href} className="flex items-center gap-3 rounded-lg border border-input p-3 text-left transition-colors hover:border-foreground">
-              <Avatar name={advisor.name} photo={advisor.photo} className="size-12" />
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-tint text-primary-tint-foreground">
+                <MessageCircle className="size-5" aria-hidden />
+              </span>
               <span className="text-sm leading-snug">
-                <span className="font-medium">Not ready to pick a date?</span> <span className="text-muted-foreground">Talk to {advisor.name}, {advisor.role}, first.</span>
+                <span className="font-medium">Not ready to pick a date?</span> <span className="text-muted-foreground">Talk to {advisor.name}{advisor.role ? `, ${advisor.role}` : ''} first.</span>
               </span>
             </a>
           )}
@@ -249,7 +250,7 @@ export function StartSection({
                 )}
                 {done === 'call' && (
                   <p>
-                    <span className="font-medium">We will call you{name ? `, ${name}` : ''}.</span> {advisor.name} will phone within one working day to talk through {date}
+                    <span className="font-medium">We will call you{name ? `, ${name}` : ''}.</span> {advisor.name[0].toUpperCase() + advisor.name.slice(1)} will phone within one working day to talk through {date}
                     {summary ? ` at ${summary}` : ''}.
                   </p>
                 )}

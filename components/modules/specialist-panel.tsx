@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { BookingSlots } from './booking-slots'
 import type { EnquiryRoute } from './enquiry-form'
 import { RoutingQuestion } from './routing-question'
-import { Avatar, Button, Field, Placeholder, ResultCard } from './ui'
+import { Avatar, Button, Field, ResultCard } from './ui'
 
 export type Specialist = { name: string; years: string; expertise: string; photo?: string }
 
@@ -38,9 +38,7 @@ export function SpecialistPanel({ specialists, what, routes, intro }: { speciali
           <li key={s.name} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
             <Avatar name={s.name} photo={s.photo} className="size-14" />
             <div className="flex flex-col gap-0.5">
-              <p className="font-medium leading-snug">
-                {s.name} <Placeholder className="ml-1 align-middle" />
-              </p>
+              <p className="font-medium leading-snug">{s.name}</p>
               <p className="text-sm text-muted-foreground">
                 {s.years} &middot; {s.expertise}
               </p>
